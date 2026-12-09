@@ -1,29 +1,26 @@
 version: 2
 
-updates:
-  - package-ecosystem: npm
-    directory: '/'
+multi-ecosystem-groups:
+  monthly:
     schedule:
-      interval: weekly
-    cooldown:
-      default-days: 2
-    open-pull-requests-limit: 20
+      interval: monthly
     commit-message:
       prefix: chore
       include: scope
-    groups:
-      production-dependencies:
-        dependency-type: production
-        update-types: [minor, patch]
-      development-dependencies:
-        dependency-type: development
-        update-types: [minor, patch]
+
+updates:
+  - package-ecosystem: npm
+    directory: '/'
+    patterns: ['*']
+    multi-ecosystem-group: monthly
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: '/'
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 20
-    commit-message:
-      prefix: ci
-      include: scope
+    patterns: ['*']
+    multi-ecosystem-group: monthly
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
